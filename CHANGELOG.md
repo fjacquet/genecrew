@@ -7,6 +7,15 @@ Non publié / non versionné (`0.1.0`) : entrées **datées par livraison**. La 
 
 ---
 
+## 2026-12-25
+
+### Security
+
+- Rafraîchissement complet `uv lock --upgrade`, `crewai-custom-tools` v0.32.0 → v0.33.2.
+- `osv-scanner.toml` supprimé : crewai 1.15.54 n'installe plus `chromadb`, les quatre levées sont sans objet.
+- Plus aucun override ni contrainte uv : `filelock`, `mcp` et `json-repair` suivent les parents
+  (`litellm>=1.115.1`, qui fonctionne de nouveau avec `mcp` 1.x).
+
 ## 2026-10-24
 
 ### Security
