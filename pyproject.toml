@@ -8,7 +8,7 @@ dependencies = [
     "crewai[tools]>=1.15.2",
     "crewai-custom-tools",
     "python-dotenv>=1.0.0",
-    "litellm>=1.93.0",
+    "litellm>=1.115.1",
 ]
 
 [project.scripts]
@@ -30,30 +30,6 @@ packages = ["genecrew/src/genecrew"]
 [tool.crewai]
 type = "crew"
 
-[tool.uv]
-override-dependencies = [
-    "mcp>=1.30.0",  # crewai pins mcp~=1.28.1; GHSA-84m7-p3x7-pcfv fixed in 1.30.0
-    "filelock>=4.2.1,<5",  # litellm caps filelock<4 (as does safety, dev); 4.2.1 fixes GHSA-v4x8-3wr5-3wq8,
-                           # GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92. Dependents use FileLock, SoftFileLock,
-                           # BaseFileLock, Timeout only. Drop once litellm allows filelock>=4.2.1.
-]
-# Planchers de sécurité sur des dépendances TRANSITIVES (tirées par crewai, qui
-# les déclare sans contrainte de version). `constraint-dependencies` relève le
-# plancher sans en faire des dépendances directes : on ne les importe pas, on
-# refuse seulement d'en installer une version vulnérable.
-#
-#   mcp         >= 1.28.1  GHSA-hvrp-rf83-w775, GHSA-jpw9-pfvf-9f58,
-#                          GHSA-vj7q-gjh5-988w  (3 HAUTES)
-#   json-repair >= 0.60.1  GHSA-xf7x-x43h-rpqh  (HAUTE, déni de service par
-#                          `$ref` circulaire dans un schéma JSON)
-#
-# À retirer le jour où crewai relève lui-même ses planchers : une contrainte qui
-# a cessé d'être nécessaire finit par bloquer une résolution légitime.
-constraint-dependencies = [
-    "mcp>=1.28.1",
-    "json-repair>=0.60.1",
-]
-
 [tool.uv.sources]
 # Le chemin relatif ../crewai_custom_tools n'existe pas dans le runner CI (seul
 # ce dépôt est checkouté) : "editable+../crewai_custom_tools" échouait avec
@@ -61,7 +37,7 @@ constraint-dependencies = [
 # tag de version courant. Les sources git ne supportent pas `editable` : pour
 # le développement local avec la copie locale, réinstaller par-dessus avec
 # `uv pip install -e ../crewai_custom_tools` (ou une source `path` temporaire).
-crewai-custom-tools = { git = "https://github.com/fjacquet/crewai-custom-tools", tag = "v0.32.0" }
+crewai-custom-tools = { git = "https://github.com/fjacquet/crewai-custom-tools", tag = "v0.33.2" }
 
 
 [dependency-groups]
